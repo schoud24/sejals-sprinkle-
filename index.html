@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Sejal's Sprinkle - Baby Shower Games</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="screen active">
+            <div class="container center">
+                <h1>Sejal's Sprinkle</h1>
+                <p class="subtitle">Let's play some baby shower games!</p>
+                <div class="input-group">
+                    <input type="text" id="guest-name" placeholder="Enter your name" />
+                    <button onclick="enterName()" class="btn primary">Let's Play!</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Selection Screen -->
+        <div id="menu-screen" class="screen">
+            <div class="container">
+                <h2>Pick a Game</h2>
+                <p class="subtitle" id="player-greeting">Hi there!</p>
+
+                <div class="game-menu">
+                    <div class="game-card" onclick="startGame('nursery')">
+                        <div class="game-icon">🏠</div>
+                        <div class="game-title">Nursery Style</div>
+                        <div class="game-desc">Pick which nursery Sejal would love</div>
+                    </div>
+
+                    <div class="game-card" onclick="startGame('price')">
+                        <div class="game-icon">💎</div>
+                        <div class="game-title">Luxury Price</div>
+                        <div class="game-desc">Guess the price of luxury baby items</div>
+                    </div>
+
+                    <div class="game-card" onclick="startGame('nyc')">
+                        <div class="game-icon">🗽</div>
+                        <div class="game-title">NYC Trivia</div>
+                        <div class="game-desc">How well do you know the city?</div>
+                    </div>
+                </div>
+
+                <button onclick="showAllScores()" class="btn secondary" style="margin-top: 20px;">View All Scores</button>
+            </div>
+        </div>
+
+        <!-- NURSERY GAME -->
+        <div id="nursery-game-screen" class="screen">
+            <div class="container">
+                <div class="progress-bar">
+                    <div class="progress" id="nursery-progress"></div>
+                </div>
+                <div class="counter" id="nursery-counter">1 of 7</div>
+                <p class="prompt">Pick Sejal's favorite:</p>
+                <div class="options-grid" id="nursery-options"></div>
+            </div>
+        </div>
+
+        <!-- PRICE GAME -->
+        <div id="price-game-screen" class="screen">
+            <div class="container">
+                <div class="progress-bar">
+                    <div class="progress" id="price-progress"></div>
+                </div>
+                <div class="counter" id="price-counter">1 of 6</div>
+
+                <div class="price-item">
+                    <img id="price-image" src="" alt="Luxury item" />
+                    <div id="price-placeholder" class="price-placeholder" style="display:none;"></div>
+                    <div class="price-item-name" id="price-item-name"></div>
+                    <div class="price-item-brand" id="price-item-brand"></div>
+                </div>
+
+                <div class="price-input-group">
+                    <span class="currency">$</span>
+                    <input type="number" id="price-guess" placeholder="Your guess" />
+                </div>
+
+                <button onclick="submitPriceGuess()" class="btn primary">Submit Guess</button>
+            </div>
+        </div>
+
+        <!-- NYC TRIVIA GAME -->
+        <div id="nyc-game-screen" class="screen">
+            <div class="container">
+                <div class="progress-bar">
+                    <div class="progress" id="nyc-progress"></div>
+                </div>
+                <div class="counter" id="nyc-counter">1 of 6</div>
+
+                <div class="trivia-question" id="nyc-question"></div>
+
+                <div class="trivia-options" id="nyc-options">
+                    <!-- Options populated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="container center">
+                <h2 id="results-title">Great job!</h2>
+                <p class="subtitle" id="results-subtitle"></p>
+                <div id="results-content"></div>
+                <div class="results-buttons">
+                    <button onclick="showGameMenu()" class="btn primary">Play Another Game</button>
+                    <button onclick="showAllScores()" class="btn secondary">View All Scores</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- All Scores Screen -->
+        <div id="scores-screen" class="screen">
+            <div class="container">
+                <h2>Leaderboards</h2>
+
+                <div class="score-section">
+                    <h3>🏠 Nursery Style</h3>
+                    <div id="nursery-leaderboard" class="leaderboard"></div>
+                </div>
+
+                <div class="score-section">
+                    <h3>💎 Luxury Price</h3>
+                    <div id="price-leaderboard" class="leaderboard"></div>
+                </div>
+
+                <div class="score-section">
+                    <h3>🗽 NYC Trivia</h3>
+                    <div id="nyc-leaderboard" class="leaderboard"></div>
+                </div>
+
+                <button onclick="showGameMenu()" class="btn secondary" style="margin-top: 20px;">Back to Games</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+    <script src="data.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
